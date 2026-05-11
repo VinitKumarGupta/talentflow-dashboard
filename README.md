@@ -2,16 +2,14 @@
 
 A modern, high-performance Applicant Tracking System (ATS) dashboard built for managing candidate pipelines with ease. Featuring a premium dark-mode UI, real-time searching, and dynamic application tracking.
 
-![Dashboard Preview](https://img.placeholder.com/1200x600?text=TalentFlow+Dashboard+Preview)
-
 ## ✨ Features
 
-- **🚀 Real-time Search**: Instant candidate filtering by name.
-- **📑 Status Management**: Track candidates through "Pending", "Reviewed", "Accepted", and "Rejected" stages.
-- **🎨 Premium UI**: Glassmorphism effects, smooth animations, and responsive dark theme.
-- **➕ Dynamic Add**: Add new candidates with automated form validation.
-- **📱 Responsive Design**: Optimized for mobile, tablet, and desktop viewing.
-- **📊 Detailed Profiles**: View comprehensive candidate info including skills, contact details, and status.
+- **Real-time Search**: Instant candidate filtering by name.
+- **Status Management**: Track candidates through "Pending", "Reviewed", "Accepted", and "Rejected" stages.
+- **Premium UI**: Glassmorphism effects, smooth animations, and responsive dark theme.
+- **Dynamic Add**: Add new candidates with automated form validation.
+- **Responsive Design**: Optimized for mobile, tablet, and desktop viewing.
+- **Detailed Profiles**: View comprehensive candidate info including skills, contact details, and status.
 
 ## 🛠️ Tech Stack
 
@@ -58,21 +56,10 @@ src/
    npm run build
    ```
 
-## ☁️ Deployment Instructions (Vercel)
-
-1. **Push your code to GitHub**.
-2. **Login to [Vercel](https://vercel.com/)**.
-3. **Click "New Project"** and import your GitHub repository.
-4. **Vercel will automatically detect Vite settings**:
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-5. **Click "Deploy"**.
-6. **Done!** Your app is live at `your-project-name.vercel.app`.
-
 ## 📡 API Reference
 
 This project uses the [DummyJSON Users API](https://dummyjson.com/users) for mock applicant data. Skills and application statuses are dynamically generated on-the-fly for simulation.
 
 ---
 
-Built with ❤️ for Talent Acquisition Teams.
+Built with ❤️ by Vinit.
