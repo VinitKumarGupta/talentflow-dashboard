@@ -38,7 +38,7 @@ const ApplicantModal = ({ applicant, onClose }) => {
             <img 
               src={applicant.profileImage} 
               alt={applicant.fullName}
-              className="w-32 h-32 rounded-3xl border-4 border-slate-900 bg-slate-800 shadow-xl object-cover"
+              className="relative z-10 w-32 h-32 rounded-3xl border-4 border-slate-900 bg-slate-800 shadow-xl object-cover"
             />
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-1">
