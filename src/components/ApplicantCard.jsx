@@ -1,6 +1,28 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const ApplicantCard = ({ applicant, onClick }) => {
+  const cardRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => {
+      if (cardRef.current) observer.unobserve(cardRef.current);
+    };
+  }, []);
+
   const getStatusColor = (status) => {
     switch (status) {
       case 'Accepted': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
@@ -13,8 +35,9 @@ const ApplicantCard = ({ applicant, onClick }) => {
 
   return (
     <div 
+      ref={cardRef}
       onClick={onClick}
-      className="group relative bg-slate-900/40 backdrop-blur-sm border border-white/10 rounded-2xl p-5 hover:border-violet-500/50 transition-all duration-300 cursor-pointer hover:shadow-2xl hover:shadow-violet-500/10 hover:scale-[1.02] animate-fade-in"
+      className="reveal group relative bg-slate-900/40 backdrop-blur-sm border border-white/10 rounded-2xl p-5 hover:border-violet-500/50 transition-all duration-300 cursor-pointer hover:shadow-2xl hover:shadow-violet-500/10 hover:scale-[1.02]"
     >
       {/* Profile & Header */}
       <div className="flex items-start justify-between mb-4">

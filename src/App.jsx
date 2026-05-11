@@ -22,10 +22,19 @@ const App = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   useEffect(() => {
-    fetchApplicants();
+    const savedApplicants = localStorage.getItem('talentFlow_applicants');
+    if (savedApplicants) {
+      setApplicants(JSON.parse(savedApplicants));
+      setLoading(false);
+    } else {
+      fetchApplicants();
+    }
   }, []);
 
   useEffect(() => {
+    if (applicants.length > 0) {
+      localStorage.setItem('talentFlow_applicants', JSON.stringify(applicants));
+    }
     filterData();
   }, [searchTerm, statusFilter, applicants]);
 
@@ -59,6 +68,7 @@ const App = () => {
       });
 
       setApplicants(mappedApplicants);
+      localStorage.setItem('talentFlow_applicants', JSON.stringify(mappedApplicants));
       setLoading(false);
     } catch (err) {
       setError(err.message);

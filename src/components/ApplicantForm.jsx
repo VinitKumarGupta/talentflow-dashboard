@@ -4,6 +4,8 @@ const ApplicantForm = ({ onClose, onSubmit }) => {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
+    phone: '',
+    address: '',
     company: '',
     skills: [],
     status: 'Pending'
@@ -19,6 +21,8 @@ const ApplicantForm = ({ onClose, onSubmit }) => {
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Email is invalid';
     }
+    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
+    if (!formData.address.trim()) newErrors.address = 'Address is required';
     if (!formData.company.trim()) newErrors.company = 'College/Company is required';
     if (formData.skills.length === 0) newErrors.skills = 'At least one skill is required';
     
@@ -98,17 +102,47 @@ const ApplicantForm = ({ onClose, onSubmit }) => {
                 {errors.email && <p className="text-rose-500 text-xs mt-1">{errors.email}</p>}
               </div>
               <div>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Phone Number</label>
+                <input
+                  type="text"
+                  placeholder="+1 (555) 000-0000"
+                  className={`w-full bg-slate-800/50 border ${errors.phone ? 'border-rose-500' : 'border-slate-700'} text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all`}
+                  value={formData.phone}
+                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                />
+                {errors.phone && <p className="text-rose-500 text-xs mt-1">{errors.phone}</p>}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Location / Address</label>
+                <input
+                  type="text"
+                  placeholder="New York, USA"
+                  className={`w-full bg-slate-800/50 border ${errors.address ? 'border-rose-500' : 'border-slate-700'} text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all`}
+                  value={formData.address}
+                  onChange={(e) => setFormData({...formData, address: e.target.value})}
+                />
+                {errors.address && <p className="text-rose-500 text-xs mt-1">{errors.address}</p>}
+              </div>
+              <div>
                 <label className="block text-sm font-medium text-slate-400 mb-2">Status</label>
-                <select
-                  className="w-full bg-slate-800/50 border border-slate-700 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all appearance-none"
-                  value={formData.status}
-                  onChange={(e) => setFormData({...formData, status: e.target.value})}
-                >
-                  <option value="Pending">Pending</option>
-                  <option value="Reviewed">Reviewed</option>
-                  <option value="Accepted">Accepted</option>
-                  <option value="Rejected">Rejected</option>
-                </select>
+                <div className="relative group">
+                  <select
+                    className="appearance-none w-full bg-slate-800/50 border border-slate-700 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all cursor-pointer"
+                    value={formData.status}
+                    onChange={(e) => setFormData({...formData, status: e.target.value})}
+                  >
+                    <option value="Pending" className="bg-slate-900">Pending</option>
+                    <option value="Reviewed" className="bg-slate-900">Reviewed</option>
+                    <option value="Accepted" className="bg-slate-900">Accepted</option>
+                    <option value="Rejected" className="bg-slate-900">Rejected</option>
+                  </select>
+                  <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500 group-hover:text-violet-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
+                </div>
               </div>
             </div>
 
